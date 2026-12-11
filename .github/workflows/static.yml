@@ -29,3 +29,19 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public site
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          smoke_dir="$(mktemp -d)"
+          for path in index.html app.js styles.css assets/pier.jpg casefile.html; do
+            curl --fail --silent --show-error --retry 8 --retry-all-errors \
+              --max-time 20 "${PAGES_URL%/}/$path" -o "$smoke_dir/response"
+            cmp "site/$path" "$smoke_dir/response"
+          done
+          timeout 40s google-chrome --headless --no-sandbox --disable-dev-shm-usage \
+            --user-data-dir="$smoke_dir/browser" --virtual-time-budget=8000 \
+            --dump-dom "${PAGES_URL%/}/" > "$smoke_dir/board.html"
+          grep -F '<h1 id="case-title">The Hollow Pier</h1>' "$smoke_dir/board.html"
+          grep -F '4 ITEMS  ·  4 CONNECTIONS' "$smoke_dir/board.html"
