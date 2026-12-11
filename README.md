@@ -1,20 +1,27 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Casefile
 
-# Run and deploy your AI Studio app
+Casefile is a browser-only investigation workspace. Arrange photographs, PDF documents, web links, text notes, and other files on a canvas. Connect cards with red ropes, search across notes and tags, or review evidence by date in the timeline.
 
-This contains everything you need to run your app locally.
+## Run
 
-View your app in AI Studio: https://ai.studio/apps/1557c02a-c633-4755-ae4a-1b445b0ee6c9
+Serve the checkout with Python 3.
 
-## Run Locally
+```sh
+python3 -m http.server 3000 --bind 0.0.0.0
+```
 
-**Prerequisites:**  Node.js
+Open `http://localhost:3000/`. The sample case is fictional. Use the plus button beside Case Files to start a new case.
 
+## Build or use offline
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+python3 build.py
+```
+
+Deploy the contents of `site/` to any static host. GitHub Actions builds this folder for GitHub Pages. For a portable offline copy, open `site/casefile.html` directly in a modern browser. The single file contains the app and sample artwork.
+
+## Save and share
+
+Edits are stored in the current browser using local storage. Casefile has no accounts, backend, database, or external runtime dependencies. Browser storage can fill up quickly with attachments. If that happens, the board stays available in memory and prompts you to export before closing.
+
+Use **Export → Download case file** to save a JSON file with all attachments and connections. Upload that file manually to Google Drive or share it independently. Anyone with a copy can restore it via **Import case**. Exports contain the original evidence, so use appropriate sharing permissions. Google Drive may require its own account to upload.

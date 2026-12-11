@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" href="/src/assets/images/ruta_logo_1788542472103.jpg" />
-    <title>RUTA Engineering &amp; Automation | Industrial Electrical, Power &amp; Fire Safety</title>
-    <meta name="description" content="Industrial electrical, power, automation, and fire safety design services at 1 BDT/sq.ft by RUTA Engineering &amp; Automation, led by Engr. A. K. M. Rukon Uddin in Bangladesh." />
-    <meta name="keywords" content="RUTA Engineering &amp; Automation, Electrical Engineer Bangladesh, A. K. M. Rukon Uddin, Automation, BNBC 2020 layout, Fire alarm design Dhaka, Industrial substation layout Gazipur, 1 BDT square feet drawing, IEB consultant, Accord compliance BD, NFPA safety audit" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151513">
+  <title>Casefile — Investigation Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">◎</span><div>CASEFILE<small>INVESTIGATION DESK</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button id="board-view" aria-label="Evidence board" class="nav active">▦ <span>Evidence board</span></button>
+      <button id="timeline-view" aria-label="Timeline" class="nav">◷ <span>Timeline</span></button>
+      <div class="side-label case-label">CASE FILES <button id="new-case" aria-label="New case" title="New case">＋</button></div>
+      <div id="cases"></div>
+      <div class="side-bottom"><button id="import" aria-label="Import case" class="nav">↥ <span>Import case</span></button><button id="help" aria-label="Board controls" class="nav">ⓘ <span>Board controls</span></button><div class="local"><i></i> <span id="save-status" role="status">Saved on this device</span></div></div>
+    </aside>
+    <main>
+      <header class="header">
+        <div><div class="breadcrumb">WORKSPACE <span>/</span> <span id="case-number"></span></div><h1 id="case-title"></h1></div>
+        <div class="header-actions"><button id="case-settings" title="Case settings" aria-label="Case settings">⚙</button><button id="export">↧ <span>Export</span></button><button class="primary" id="add">＋ <span>Add evidence</span></button></div>
+      </header>
+      <div class="toolbar" id="toolbar">
+        <div class="tools"><button id="select" class="active" title="Select or move evidence (V)">↖ <span>Select</span></button><button id="pan" title="Pan the board (H)">✋ <span>Pan</span></button><button id="connect" title="Connect evidence (C)">⌁ <span>Connect</span></button><span class="divider"></span><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find evidence…" aria-label="Find evidence"></label>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="Evidence board">
+        <div id="scene"><canvas id="ropes" width="2400" height="1600" aria-hidden="true"></canvas><div id="cards"></div></div>
+        <div id="empty-board" hidden>No evidence yet. Add an item or drop files onto the board.</div>
+        <div class="board-hint" id="hint">Drag to arrange · Connect to link evidence</div>
+        <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit evidence to board">100%</button><button id="plus" aria-label="Zoom in">+</button></div>
+      </div>
+      <section id="timeline" hidden aria-label="Evidence timeline"></section>
+      <footer><span id="counts"></span><span><i></i> PRIVATE WORKSPACE</span></footer>
+    </main>
+  </div>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+</body>
 </html>
-
